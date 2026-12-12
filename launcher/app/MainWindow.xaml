@@ -231,12 +231,17 @@
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                                <TextBlock Text="Frame cap" Style="{StaticResource SectionLabel}"/>
+                                                <ComboBox x:Name="QuickFps" SelectionChanged="QuickFps_Changed"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="0,0,14,0">
                                                 <TextBlock Text="Ray tracing" Style="{StaticResource SectionLabel}"/>
                                                 <ComboBox x:Name="QuickRt" SelectionChanged="QuickRt_Changed"/>
                                             </StackPanel>
-                                            <StackPanel Grid.Column="1">
+                                            <StackPanel Grid.Column="2">
                                                 <TextBlock Text="Stream budget" Style="{StaticResource SectionLabel}"/>
                                                 <ComboBox x:Name="QuickBudget" SelectionChanged="QuickBudget_Changed"/>
                                             </StackPanel>

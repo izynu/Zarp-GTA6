@@ -91,7 +91,26 @@ public static class SelfTest
             Check("config round-trips console", loaded.Console == "series-s");
             Check("config file is valid json", IsJson(savePath));
 
-            // 10. A corrupt config falls back to defaults instead of throwing.
+            // 10. options.ini is updated in place, comments and unknown keys preserved.
+            string ini = Path.Combine(pkg, "options.ini");
+            File.WriteAllText(ini, "; header comment\nframe_rate = 30\nstream_budget = 6236\nmy_custom_key = untouched\n");
+            cfg.FrameRate = "60"; cfg.Graphics = "smooth"; cfg.RayTracing = "reduced";
+            cfg.StreamBudget = "5120"; cfg.RecordingThreads = "6"; cfg.Keyboard = true;
+            cfg.ShaderWait = "full"; cfg.DetailedLog = false;
+            OptionsIni.Write(cfg);
+            string iniText = File.ReadAllText(ini);
+            Check("options.ini keeps comments", iniText.Contains("; header comment"));
+            Check("options.ini keeps unknown key", iniText.Contains("my_custom_key = untouched"));
+            Check("options.ini updates frame_rate", iniText.Contains("frame_rate = 60") && !iniText.Contains("frame_rate = 30"));
+            Check("options.ini adds graphics", iniText.Contains("graphics = smooth"));
+            Check("options.ini sets detailed_log off", iniText.Contains("detailed_log = off"));
+
+            // 11. A missing options.ini is a no-op, not a crash.
+            File.Delete(ini);
+            OptionsIni.Write(cfg);
+            Check("options.ini missing is safe", !File.Exists(ini));
+
+            // 12. A corrupt config falls back to defaults instead of throwing.
             File.WriteAllText(savePath, "{ not json");
             var fallback = ConfigStore.Load();
             Check("corrupt config falls back", fallback is not null);

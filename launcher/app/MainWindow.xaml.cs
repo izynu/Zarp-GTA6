@@ -95,6 +95,9 @@ public partial class MainWindow : Window
         foreach (var v in new[] { "default", "3600", "5120", "6236", "8192" })
             SetBudget.Items.Add(new ComboBoxItem { Content = v == "default" ? "Default" : v, Tag = v });
 
+        foreach (var v in new[] { "30", "40", "60" })
+            QuickFps.Items.Add(new ComboBoxItem { Content = v + " fps", Tag = v });
+
         foreach (var v in new[] { "full", "reduced", "off" })
             QuickRt.Items.Add(new ComboBoxItem { Content = char.ToUpper(v[0]) + v[1..], Tag = v });
 
@@ -110,6 +113,7 @@ public partial class MainWindow : Window
         SelectByTag(SetGraphics, _cfg.Graphics);
         SelectByTag(SetThreads, _cfg.RecordingThreads);
         SelectByTag(SetBudget, _cfg.StreamBudget);
+        SelectByTag(QuickFps, _cfg.FrameRate);
         SelectByTag(QuickRt, _cfg.RayTracing);
         SelectByTag(QuickBudget, _cfg.StreamBudget);
         SetKeyboard.IsChecked = _cfg.Keyboard;
@@ -239,6 +243,16 @@ public partial class MainWindow : Window
         PersistConfig();
     }
 
+    private void QuickFps_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading) return;
+        var tag = SelectedTag(QuickFps); if (tag is null) return;
+        _cfg.FrameRate = tag;
+        PersistConfig();
+        OptionsIni.Write(_cfg);
+        RefreshDashboard();
+    }
+
     private void QuickRt_Changed(object sender, SelectionChangedEventArgs e)
     {
         if (_loading) return;
@@ -276,6 +290,7 @@ public partial class MainWindow : Window
         _cfg.EngineFolder = SetEngine.Text.Trim().Trim('"');
         _cfg.GameFolder = SetGame.Text.Trim().Trim('"');
         PersistConfig();
+        OptionsIni.Write(_cfg);
         RefreshDashboard();
         if (ValidPaths(out string why)) AppendLog("[zarp] settings saved.");
         else AppendLog($"[zarp] {why}");
@@ -286,6 +301,7 @@ public partial class MainWindow : Window
         if (_runner?.IsRunning == true) return;
         if (!ValidPaths(out string why)) { AppendLog($"[zarp] {why}"); ShowPage(NavSettings); return; }
 
+        OptionsIni.Write(_cfg);
         PlayButton.IsEnabled = false;
         StopButton.Visibility = Visibility.Visible;
         PlayHint.Text = "Starting…";
