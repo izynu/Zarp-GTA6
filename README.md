@@ -18,37 +18,38 @@
 
 ## Screenshots
 
-The launcher has five pages. Everything below is a real capture from the build, not a mockup.
+Five pages, all real captures from the build.
 
-### Dashboard
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Dashboard</b><br>
+      <sub>Console switch, Play and Stop, live readouts for frame cap, graphics preset and shader cache.</sub><br>
+      <a href="docs/media/dashboard.jpg"><img src="docs/media/dashboard.jpg" alt="The Zarp GTA6 dashboard: sidebar, hero with Series X and Series S switch and a Play button, three stat cards, and quick settings for frame cap, ray tracing and stream budget." width="100%"></a>
+    </td>
+    <td width="50%" valign="top">
+      <b>Tuning</b><br>
+      <sub>Every option maps onto the engine's launch configuration and is written to <code>options.ini</code>.</sub><br>
+      <a href="docs/media/tuning.jpg"><img src="docs/media/tuning.jpg" alt="The Tuning page: graphics preset, recording threads, stream budget, and switches for keyboard bindings, shader compilation wait and detailed logging." width="100%"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Saves and cache</b><br>
+      <sub>Where saves and the shader cache live. Saves are backed up before every launch, the last five kept.</sub><br>
+      <a href="docs/media/saves.jpg"><img src="docs/media/saves.jpg" alt="The Saves and Cache page: the save folder path, the shader cache path, and a button to change the cache folder." width="100%"></a>
+    </td>
+    <td width="50%" valign="top">
+      <b>Settings</b><br>
+      <sub>Engine and game folder pickers, save backups and intro video handling.</sub><br>
+      <a href="docs/media/settings.jpg"><img src="docs/media/settings.jpg" alt="The Settings page: engine package folder, game folder, and switches for save backups and skipping the intro video." width="100%"></a>
+    </td>
+  </tr>
+</table>
 
-Console switch, Play and Stop, and live readouts for frame cap, graphics preset and shader cache. The three quick controls cover frame cap, ray tracing and stream budget.
+**Live log.** The engine's output streamed as it happens, with plain-language explanations for each exit code.
 
-<img src="docs/media/dashboard.jpg" alt="The Zarp GTA6 dashboard: sidebar, hero with Series X and Series S switch and a Play button, three stat cards, and quick settings for frame cap, ray tracing and stream budget." width="100%">
-
-### Tuning
-
-Every option on this page maps onto the engine's launch configuration. Changes are written to `options.ini` on save and before each launch, leaving comments and any key the launcher does not own untouched.
-
-<img src="docs/media/tuning.jpg" alt="The Tuning page: graphics preset, recording threads, stream budget, and switches for keyboard bindings, shader compilation wait and detailed logging." width="100%">
-
-### Saves and cache
-
-Where saves and the shader cache live, plus the cache folder picker. Saves are backed up before every launch, and the last five copies are kept.
-
-<img src="docs/media/saves.jpg" alt="The Saves and Cache page: the save folder path, the shader cache path, and a button to change the cache folder." width="100%">
-
-### Live log
-
-The engine's output streamed as it happens, with plain-language explanations for each exit code.
-
-<img src="docs/media/log.jpg" alt="The Live Log page: a dark monospace console showing engine output." width="100%">
-
-### Settings
-
-Engine and game folder pickers, save backups and intro video handling. The first-run setup checks both folders before it lets you start, so a wrong path is caught there rather than at launch.
-
-<img src="docs/media/settings.jpg" alt="The Settings page: engine package folder, game folder, and switches for save backups and skipping the intro video." width="100%">
+<a href="docs/media/log.jpg"><img src="docs/media/log.jpg" alt="The Live Log page: a dark monospace console showing engine output." width="100%"></a>
 
 ## What's in the box
 
