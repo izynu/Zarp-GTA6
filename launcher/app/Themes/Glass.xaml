@@ -88,11 +88,11 @@
 
     <!-- ============================== Backdrop ============================== -->
     <LinearGradientBrush x:Key="Surface.Window" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#070810" Offset="0"/>
-        <GradientStop Color="#06070C" Offset="0.5"/>
-        <GradientStop Color="#05060A" Offset="1"/>
+        <GradientStop Color="#0A0709" Offset="0"/>
+        <GradientStop Color="#1C1012" Offset="0.5"/>
+        <GradientStop Color="#120B0C" Offset="1"/>
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="Surface.Sidebar" Color="#0C0E17"/>
+    <SolidColorBrush x:Key="Surface.Sidebar" Color="#0E0A0C"/>
     <SolidColorBrush x:Key="Surface.Card" Color="#FFFFFF" Opacity="0.05"/>
     <SolidColorBrush x:Key="Surface.Log" Color="#05060A"/>
     <SolidColorBrush x:Key="Surface.Input" Color="#1AFFFFFF"/>
@@ -120,7 +120,7 @@
     <!-- ============================== Text ============================== -->
     <SolidColorBrush x:Key="Text.Primary" Color="#F4F6FC"/>
     <SolidColorBrush x:Key="Text.Secondary" Color="#B4BCCF"/>
-    <SolidColorBrush x:Key="Text.Muted" Color="#7C8599"/>
+    <SolidColorBrush x:Key="Text.Muted" Color="#A8A2AE"/>
     <SolidColorBrush x:Key="Text.OnAccent" Color="#05131A"/>
     <SolidColorBrush x:Key="Text.Link" Color="#E8C98A"/>
 
