@@ -6,6 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using ZarpLauncher.Services;
+using ZarpLauncher.SelfTest;
 
 namespace ZarpLauncher;
 
@@ -19,6 +20,23 @@ public partial class App : Application
         AppDomain.CurrentDomain.UnhandledException += (_, ev) =>
             MessageBox.Show(ev.ExceptionObject?.ToString() ?? "Unknown error", "Zarp GTA6",
                 MessageBoxButton.OK, MessageBoxImage.Error);
+
+        if (Array.IndexOf(e.Args, "--selftest") >= 0)
+        {
+            // Console output is unavailable from a WinExe, so write results to the file the
+            // caller names (or a default) and return a process exit code.
+            string outFile = Path.Combine(Path.GetTempPath(), "zarp-selftest.txt");
+            var orig = Console.Out;
+            using (var sw = new StreamWriter(outFile, false))
+            {
+                Console.SetOut(sw);
+                int code = ZarpLauncher.SelfTest.SelfTest.Run();
+                sw.Flush();
+                Console.SetOut(orig);
+                Shutdown(code);
+                return;
+            }
+        }
 
         var win = new MainWindow();
         int d = Array.IndexOf(e.Args, "--dump");

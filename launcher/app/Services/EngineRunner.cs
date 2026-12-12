@@ -42,8 +42,8 @@ public sealed class EngineRunner
             return false;
         }
 
-        var env = BuildEnvironment(paths);
-        var args = BuildArguments(paths);
+        var env = EngineRunnerTestHooks.BuildEnvironment(_cfg, paths);
+        var args = EngineRunnerTestHooks.BuildArguments(_cfg);
 
         Emit($"[zarp] engine: {paths.Exe}");
         Emit($"[zarp] game:   {paths.GameExe}");
@@ -134,80 +134,6 @@ public sealed class EngineRunner
     private void Emit(string line) => Output?.Invoke(line);
 
     // ============================ argument / env builders ============================
-
-    private List<string> BuildArguments(EnginePaths p)
-    {
-        var a = new List<string> { "run", p.GameExe, "--execute" };
-        if (_cfg.Console == "series-s") { a.Add("--console"); a.Add("series-s"); }
-        if (int.TryParse(_cfg.StreamBudget, out int budget) && _cfg.StreamBudget != "default")
-        {
-            a.Add("--stream-budget"); a.Add(budget.ToString());
-        }
-        a.Add("--");
-        if (_cfg.SkipIntro) a.Add("-skipToIIS");
-        return a;
-    }
-
-    private Dictionary<string, string> BuildEnvironment(EnginePaths p)
-    {
-        var e = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
-            ["SystemRoot"] = Environment.GetEnvironmentVariable("SystemRoot") ?? @"C:\Windows",
-            ["TEMP"] = Path.GetTempPath(),
-            ["TMP"] = Path.GetTempPath(),
-            ["USERPROFILE"] = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            ["APPDATA"] = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            ["LOCALAPPDATA"] = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            ["PATH"] = Environment.GetEnvironmentVariable("PATH") ?? "",
-            ["LARP_CACHE_DIR"] = p.CacheDir,
-            ["LARP_DATA_DIR"] = p.DataDir,
-            ["LARP_DLSS_PATH"] = Path.Combine(p.Bin, "dlss"),
-            ["LARP_FSR_PATH"] = Path.Combine(p.Bin, "fsr"),
-        };
-
-        if (_cfg.Console == "series-s") { /* console is an arg, not env */ }
-
-        switch (_cfg.FrameRate)
-        {
-            case "30": case "40": case "60": break; // enforced by options.ini / F10, not an env var
-        }
-        if (_cfg.RecordingThreads is "5" or "6" or "7" or "8")
-            e["LARP_SUBRENDER_WORKERS"] = _cfg.RecordingThreads;
-        if (_cfg.Keyboard)
-            e["LARP_MNK_BINDINGS"] = Path.Combine(p.Bin, "bindings.ini");
-        if (_cfg.ShaderWait == "skip")
-            e["LARP_PIPELINE_WAIT"] = "0";
-        if (_cfg.RayTracing is "reduced" or "off")
-            e["LARP_RAY_TRACING"] = _cfg.RayTracing;
-        if (_cfg.Graphics is "ultra" or "performance" or "low" or "smooth")
-            e["LARP_GRAPHICS"] = _cfg.Graphics;
-        if (!string.IsNullOrWhiteSpace(_cfg.Resolution) && _cfg.Resolution != "monitor")
-            e["LARP_RESOLUTION"] = _cfg.Resolution;
-        if (_cfg.DetailedLog)
-        {
-            e["LARP_LOG"] = "info,larp=trace";
-            e["LARP_CARD_TIMES"] = "1";
-        }
-        if (!_cfg.SkipIntro) e["LARP_INTRO"] = "1";
-
-        // Legacy frame cap: settings.ini is authoritative once F10 has written it; the frame_rate
-        // value only seeds a settings.ini that still says "default". Handled by the engine's own
-        // settings load, so the launcher does not rewrite user settings behind their back.
-
-        // Optional raw overrides, one KEY=VALUE per line (same syntax as bin/extra-env.txt).
-        foreach (var raw in (_cfg.ExtraEnv ?? "").Split('\n'))
-        {
-            var line = raw.Trim();
-            int eq = line.IndexOf('=');
-            if (eq <= 0) continue;
-            var key = line[..eq].Trim();
-            var val = line[(eq + 1)..].Trim();
-            if (key.StartsWith("LARP_", StringComparison.OrdinalIgnoreCase) && key.Length > 5)
-                e[key] = val;
-        }
-
-        return e;
-    }
 
     private void BackupSaves(EnginePaths p)
     {
