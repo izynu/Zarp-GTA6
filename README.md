@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/launcher.gif" alt="The Zarp GTA6 launcher cycling through its Dashboard, Tuning, Saves, Live Log and Settings pages" width="100%">
+<img src="docs/media/banner.gif" alt="Zarp GTA6, created by Zynu and Shraddha, with a light sweeping across the name" width="800">
 
 # Zarp GTA6
 
