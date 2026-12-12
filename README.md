@@ -16,6 +16,40 @@
 
 > **No game files are included.** You need your own legally-owned copy of the game's Xbox Series files, unpacked on your own PC. Zarp GTA6 does not download, distribute or include the game, keys or console SDK files. It is not affiliated with or endorsed by Rockstar Games, Take-Two, Microsoft, NVIDIA or AMD.
 
+## Screenshots
+
+The launcher has five pages. Everything below is a real capture from the build, not a mockup.
+
+### Dashboard
+
+Console switch, Play and Stop, and live readouts for frame cap, graphics preset and shader cache. The three quick controls cover frame cap, ray tracing and stream budget.
+
+<img src="docs/media/dashboard.jpg" alt="The Zarp GTA6 dashboard: sidebar, hero with Series X and Series S switch and a Play button, three stat cards, and quick settings for frame cap, ray tracing and stream budget." width="100%">
+
+### Tuning
+
+Every option on this page maps onto the engine's launch configuration. Changes are written to `options.ini` on save and before each launch, leaving comments and any key the launcher does not own untouched.
+
+<img src="docs/media/tuning.jpg" alt="The Tuning page: graphics preset, recording threads, stream budget, and switches for keyboard bindings, shader compilation wait and detailed logging." width="100%">
+
+### Saves and cache
+
+Where saves and the shader cache live, plus the cache folder picker. Saves are backed up before every launch, and the last five copies are kept.
+
+<img src="docs/media/saves.jpg" alt="The Saves and Cache page: the save folder path, the shader cache path, and a button to change the cache folder." width="100%">
+
+### Live log
+
+The engine's output streamed as it happens, with plain-language explanations for each exit code.
+
+<img src="docs/media/log.jpg" alt="The Live Log page: a dark monospace console showing engine output." width="100%">
+
+### Settings
+
+Engine and game folder pickers, save backups and intro video handling. The first-run setup checks both folders before it lets you start, so a wrong path is caught there rather than at launch.
+
+<img src="docs/media/settings.jpg" alt="The Settings page: engine package folder, game folder, and switches for save backups and skipping the intro video." width="100%">
+
 ## What's in the box
 
 | Path | What it is |
