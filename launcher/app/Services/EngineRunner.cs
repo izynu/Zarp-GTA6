@@ -43,7 +43,7 @@ public sealed class EngineRunner
         }
 
         var env = EngineRunnerTestHooks.BuildEnvironment(_cfg, paths);
-        var args = EngineRunnerTestHooks.BuildArguments(_cfg);
+        var args = EngineRunnerTestHooks.BuildArguments(_cfg, paths);
 
         Emit($"[zarp] engine: {paths.Exe}");
         Emit($"[zarp] game:   {paths.GameExe}");
@@ -81,7 +81,8 @@ public sealed class EngineRunner
                 int code = 0;
                 try { code = _proc!.ExitCode; } catch { }
                 Emit($"[zarp] exit {code}");
-                Emit(ExplainExit(code));
+                string note = ExplainExit(code);
+                if (note.Length > 0) Emit(note);
                 Exited?.Invoke(code);
             };
 
