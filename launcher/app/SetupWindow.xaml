@@ -1,0 +1,139 @@
+<Window x:Class="ZarpLauncher.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ZarpLauncher.Controls"
+        Title="Set up Zarp GTA6" Width="720" Height="600"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+
+    <Border CornerRadius="24" Background="#0A0C14" BorderBrush="{DynamicResource Glass.Rim}" BorderThickness="1">
+        <Border.Effect><DropShadowEffect Color="#000000" BlurRadius="60" ShadowDepth="0" Opacity="0.7"/></Border.Effect>
+        <Grid>
+            <controls:AuroraBackdrop Opacity="0.7"/>
+            <Grid Margin="36,30,36,26">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- header -->
+                <Grid Grid.Row="0" MouseLeftButtonDown="Header_Drag">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="34" Height="34" CornerRadius="10" Background="{DynamicResource Accent.Gradient}">
+                            <TextBlock Text="Z" FontFamily="{StaticResource Font.Display}" FontSize="20" FontWeight="Bold"
+                                       Foreground="#05131A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Set up Zarp GTA6" FontFamily="{StaticResource Font.Display}"
+                                       FontSize="{StaticResource Type.Title}" FontWeight="Bold"/>
+                            <TextBlock Text="Two folders and you are playing." FontSize="{StaticResource Type.Small}"
+                                       Foreground="{DynamicResource Text.Muted}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button Style="{StaticResource CaptionButton}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Click="Cancel_Click" Foreground="{DynamicResource Text.Muted}">
+                        <Path Data="M0,0 L9,9 M9,0 L0,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3"/>
+                    </Button>
+                </Grid>
+
+                <!-- steps -->
+                <StackPanel Grid.Row="1" Margin="0,26,0,0">
+                    <!-- step 1 -->
+                    <Border Style="{StaticResource GlassCard}" Padding="20,16" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="30" Height="30" CornerRadius="9" Background="{DynamicResource Accent.Soft}" VerticalAlignment="Top">
+                                <TextBlock Text="1" FontWeight="Bold" Foreground="{DynamicResource Accent.Chrome}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                <TextBlock Text="The Zarp GTA6 engine" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold"/>
+                                <TextBlock Text="The folder that holds bin\larp.exe, the package you extracted."
+                                           Style="{StaticResource BodyMuted}" Margin="0,3,0,10"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="EnginePath" Grid.Column="0" TextChanged="Engine_Changed"/>
+                                    <Button Grid.Column="1" Content="Browse…" Click="BrowseEngine_Click" Margin="8,0,0,0"/>
+                                </Grid>
+                                <TextBlock x:Name="EngineStatus" FontSize="{StaticResource Type.Caption}"
+                                           Foreground="{DynamicResource Text.Muted}" Margin="2,6,0,0" Text="Not checked yet."/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- step 2 -->
+                    <Border Style="{StaticResource GlassCard}" Padding="20,16" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="30" Height="30" CornerRadius="9" Background="{DynamicResource Accent.Soft}" VerticalAlignment="Top">
+                                <TextBlock Text="2" FontWeight="Bold" Foreground="{DynamicResource Accent.Chrome}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                <TextBlock Text="Your game files" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold"/>
+                                <TextBlock Text="The folder of your own Xbox Series copy, it contains game_scarlett_master.exe."
+                                           Style="{StaticResource BodyMuted}" Margin="0,3,0,10"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="GamePath" Grid.Column="0" TextChanged="Game_Changed"/>
+                                    <Button Grid.Column="1" Content="Browse…" Click="BrowseGame_Click" Margin="8,0,0,0"/>
+                                </Grid>
+                                <TextBlock x:Name="GameStatus" FontSize="{StaticResource Type.Caption}"
+                                           Foreground="{DynamicResource Text.Muted}" Margin="2,6,0,0" Text="Not checked yet."/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- step 3 -->
+                    <Border Style="{StaticResource GlassCard}" Padding="20,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="30" Height="30" CornerRadius="9" Background="{DynamicResource Accent.Soft}" VerticalAlignment="Top">
+                                <TextBlock Text="3" FontWeight="Bold" Foreground="{DynamicResource Accent.Chrome}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                <TextBlock Text="Console" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold"/>
+                                <TextBlock Text="Series X is the full experience. Series S targets a lower power envelope."
+                                           Style="{StaticResource BodyMuted}" Margin="0,3,0,10"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource GlassPanel}" Padding="4">
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="ConsoleX" GroupName="SetupConsole" Content="Series X" IsChecked="True" Padding="16,8"/>
+                                            <RadioButton x:Name="ConsoleS" GroupName="SetupConsole" Content="Series S" Padding="16,8"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- footer -->
+                <Grid Grid.Row="2" Margin="0,22,0,0">
+                    <TextBlock x:Name="FooterNote" VerticalAlignment="Center" FontSize="{StaticResource Type.Caption}"
+                               Foreground="{DynamicResource Text.Muted}"
+                               Text="No game files are included. Use your own copy."/>
+                    <Button x:Name="FinishButton" Content="Start playing" Style="{StaticResource PrimaryButton}"
+                            HorizontalAlignment="Right" Padding="28,11" Click="Finish_Click"/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

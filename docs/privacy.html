@@ -1,0 +1,100 @@
+<title>Privacy Policy, Zarp GTA6</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How Zarp GTA6 handles data. The launcher runs on your PC and the site collects nothing.">
+<style>
+:root{
+  --bg:#080809;--fg:#f4f2ef;--fg-2:#b6b1ab;--fg-3:#837d76;
+  --rosegold:#c9a27a;--line:rgba(255,255,255,.09);
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Space Grotesk","Inter",-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+  font-size:16px;line-height:1.7;letter-spacing:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:760px;margin:0 auto;padding-block:64px 88px}
+header.top{display:flex;align-items:center;gap:12px;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:36px}
+.mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#e8e2da,var(--rosegold));display:grid;place-items:center;color:#141210;font-family:var(--display);font-weight:700;font-size:19px}
+.brand{font-family:var(--display);font-weight:600;font-size:17px}
+.brand span{color:var(--fg-3);font-weight:500}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
+.top nav a{color:var(--fg-2);text-decoration:none;padding:6px 10px;border-radius:6px}
+.top nav a:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+h1{font-family:var(--display);font-size:clamp(30px,4.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:600;text-wrap:balance}
+.updated{font-family:var(--mono);font-size:12px;color:var(--fg-3);letter-spacing:.04em;margin:0 0 32px}
+h2{font-family:var(--display);font-size:21px;letter-spacing:-.01em;margin:38px 0 10px;font-weight:600}
+p,li{color:var(--fg-2)}
+p{margin:0 0 14px}
+ul{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+a{color:var(--rosegold);text-decoration:none;border-bottom:1px solid rgba(201,162,122,.35)}
+a:hover{border-color:var(--rosegold)}
+strong{color:var(--fg);font-weight:600}
+.note{border-left:2px solid var(--rosegold);padding:2px 0 2px 16px;margin:20px 0;color:var(--fg-2)}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--fg-3)}
+footer a{color:var(--fg-2);border-bottom:none}
+footer a:hover{color:var(--rosegold)}
+code{font-family:var(--mono);font-size:13px;background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px;color:var(--fg)}
+@media (max-width:600px){ .top nav{display:none} }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Z</div>
+    <div class="brand">Zarp <span>GTA6</span></div>
+    <nav aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 12 December 2026</p>
+
+  <p>Zarp GTA6 is a desktop launcher and a compatibility layer that run on your own Windows PC. This policy explains what the software and this website do with data. The short version: the launcher works offline, and this site does not collect anything about you.</p>
+
+  <div class="note">
+    Zarp GTA6 has no accounts, no telemetry, no analytics, and no crash reporting that sends data anywhere. It does not connect to any server of ours, because there is no server of ours.
+  </div>
+
+  <h2>What the launcher stores on your PC</h2>
+  <p>The launcher and the engine keep their settings and files locally, only on your machine:</p>
+  <ul>
+    <li><strong>Settings</strong> in <code>%LOCALAPPDATA%\Zarp-GTA6\launcher.json</code>: your engine folder, game folder, console choice and tuning options.</li>
+    <li><strong>Saves and game settings</strong> in <code>%APPDATA%\Zarp-GTA6\data</code>, and rotated save backups in <code>%APPDATA%\Zarp-GTA6\save-backups</code>.</li>
+    <li><strong>The shader cache</strong> in the folder you choose, by default a <code>cache</code> folder beside the engine.</li>
+    <li><strong>Logs</strong> in <code>%APPDATA%\Zarp-GTA6\logs</code>, written so you can read them or attach them to a bug report yourself.</li>
+  </ul>
+  <p>These files never leave your PC unless you choose to copy or send them. The launcher does not upload logs, saves or settings anywhere.</p>
+
+  <h2>What the website collects</h2>
+  <p>This site is a set of static files served by GitHub Pages. It does not run analytics, advertising, tracking pixels, fonts hosted elsewhere, or any script that sends data about you. We do not set cookies and we do not use browser storage.</p>
+  <p>GitHub, as the host, may keep standard server logs such as your IP address and the page you requested, as any web host does. That logging is governed by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>, not by us, and we do not see it.</p>
+
+  <h2>Third parties in the engine</h2>
+  <p>The engine loads graphics libraries from NVIDIA, AMD and Microsoft that ship inside the package. Those libraries run on your PC to draw the game and are not used by Zarp GTA6 to send anything about you. Their own terms and privacy practices apply to them.</p>
+  <p>The launcher does not include a Discord integration that reports your activity, and does not contact any update server of ours.</p>
+
+  <h2>Children</h2>
+  <p>Zarp GTA6 is a tool for running a game you already own. It is not directed at children and it collects no personal data from anyone.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the date at the top of this page changes with it. Because the software collects nothing, we do not expect substantive changes.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy can go to the maintainers through the repository's issue tracker at <a href="https://github.com/izynu/Zarp-GTA6/issues" rel="noopener">github.com/izynu/Zarp-GTA6</a>.</p>
+
+  <footer>
+    <div>Zarp GTA6 is an independent, non-commercial project.</div>
+    <div><a href="./">Home</a> &nbsp; <a href="terms.html">Terms</a></div>
+  </footer>
+</div>

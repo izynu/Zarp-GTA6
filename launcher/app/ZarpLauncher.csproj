@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ZarpLauncher</AssemblyName>
+    <RootNamespace>ZarpLauncher</RootNamespace>
+    <Product>Zarp GTA6</Product>
+    <AssemblyTitle>Zarp GTA6</AssemblyTitle>
+    <Company>Zynu and Shraddha</Company>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>assets\zarp.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="assets\zarp.ico" />
+    <Resource Include="assets\zarp.png" />
+  </ItemGroup>
+
+</Project>

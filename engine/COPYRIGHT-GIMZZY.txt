@@ -1,0 +1,47 @@
+larp - larp layer
+
+Modifications Copyright (C) 2026 GIMZZY.
+GIMZZY's modifications are licensed under the GNU General Public License,
+version 3 or (at your option) any later version, the same license as larp.
+
+This program is based on larp. Copyright in larp stays with its authors and
+contributors (see README.md in the source). Parts are ported from Darner
+(GPL-3.0): frame generation through NVIDIA Streamline, mouse look, mouse buttons and key prompts.
+
+Modified 2026-12-05: audio, 1440p, water and shadows fixes, Streamline frame
+generation, MFG Unlocker loading and switch, fullscreen setting, window title, keyboard layout and drive mode.
+
+Additional term under section 7(b) of the GNU General Public License, for the
+material added by GIMZZY only: copies and modified versions must preserve the
+author attribution "GIMZZY" in that material and in the notices it displays
+(the window title, the "larp layer" line of the F10 menu and of the log, and
+this file). Modified versions must say that they are modified. This term does
+not apply to anyone else's work and takes away none of the license's freedoms.
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License (LICENSE).
+
+No game files are included. This project is not affiliated with or endorsed by
+the game's publisher, Microsoft, NVIDIA, AMD or Intel.
+
+
+=============================================================================
+ZARP GTA6
+=============================================================================
+Zarp GTA6 is a further modified build of the material above, maintained by
+Zynu and Shraddha (github.com/izynu, github.com/xhraddha).
+
+Modifications Copyright (C) 2026 Zynu and Shraddha, licensed under the GNU
+General Public License, version 3 or (at your option) any later version - the
+same licence as the work above. Copyright in GIMZZY's modifications stays with
+GIMZZY; copyright in larp stays with its authors and contributors.
+
+Zarp GTA6 adds: the Zarp GTA6 desktop launcher (a separate C#/WPF program in
+launcher\), the liquid-glass design system, the first-run setup experience,
+and the tuning defaults shipped in options.ini. The engine binary and its
+source are a modified version of the work above, and say so in their log line.
+
+The author-attribution term in COPYRIGHT-GIMZZY.txt (GPL section 7(b)) is
+preserved in full above and continues to apply to GIMZZY's material.
+No game files are included. Not affiliated with or endorsed by the game's
+publisher, Microsoft, NVIDIA or AMD.

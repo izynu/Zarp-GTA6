@@ -1,0 +1,401 @@
+<title>Zarp GTA6</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="Zarp GTA6 is a desktop launcher and tuned compatibility layer for running your own Xbox Series copy of GTA VI on Windows.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+/* ============================================================================
+   Zarp GTA6, black glass, metallic accent.
+   Colour: black canvas, chrome, rose gold, gold, light red.
+   Type: Space Grotesk display, Inter body, JetBrains Mono for technical text.
+   Layout: one aurora-backed canvas; every surface a sheet of frosted glass.
+   ========================================================================== */
+:root{
+  --bg:#080809;
+  --bg-2:#0b0b0c;
+  --fg:#f4f6fc;
+  --fg-2:#b4bccf;
+  --fg-3:#7c8599;
+  --chrome:#d6d9de;
+  --rosegold:#c9a27a;
+  --litered:#e4604f;
+  --green:#9bc2a0;
+  --gold:#d4af5f;
+  --rose:#d98e88;
+  --glass-top:rgba(255,255,255,.09);
+  --glass-bot:rgba(255,255,255,.035);
+  --rim:rgba(255,255,255,.16);
+  --line:rgba(255,255,255,.08);
+  --card:rgba(255,255,255,.055);
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Space Grotesk","Inter",-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:hidden;
+}
+/* ---------- living backdrop ---------- */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(1200px 800px at 20% 8%,rgba(201,162,122,.07),transparent 62%),
+  radial-gradient(1000px 700px at 85% 24%,rgba(212,175,95,.06),transparent 62%),
+  radial-gradient(1100px 800px at 65% 100%,rgba(228,96,79,.05),transparent 62%),
+  linear-gradient(180deg,#0b0b0c,#060607);}
+.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.34;pointer-events:none;mix-blend-mode:screen}
+.orb.a{width:44vw;height:44vw;background:radial-gradient(circle,rgba(201,162,122,.42),transparent 65%);left:-8vw;top:-6vw}
+.orb.b{width:40vw;height:40vw;background:radial-gradient(circle,rgba(212,175,95,.36),transparent 65%);right:-10vw;top:8vh}
+.orb.c{width:38vw;height:38vw;background:radial-gradient(circle,rgba(228,96,79,.26),transparent 65%);right:6vw;bottom:-16vh}
+/* grain so gradients don't band */
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+.wrap{max-width:1120px;margin:0 auto;padding-block:56px 80px}
+
+/* ---------- glass primitive ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(150deg,var(--glass-top),var(--glass-bot));
+  border:1px solid var(--rim);
+  border-radius:22px;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 24px 60px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.glass::after{content:"";position:absolute;inset:1px;border-radius:21px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 40%);}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;gap:14px;padding:14px 20px;margin-bottom:40px}
+.mark{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--chrome),var(--rosegold));color:#141210;
+  font-family:var(--display);font-weight:700;font-size:21px;flex:none;
+  box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.brand span{color:var(--fg-3);font-weight:500}
+.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{color:var(--fg-2);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:9px;transition:background .2s,color .2s}
+.top nav a:hover{background:rgba(255,255,255,.07);color:var(--fg)}
+.top nav a:focus-visible{outline:2px solid var(--rosegold);outline-offset:2px}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(28px,5vw,54px);margin-bottom:44px;overflow:hidden}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+  color:var(--green);background:rgba(61,220,151,.10);border:1px solid rgba(61,220,151,.32);
+  padding:6px 10px;border-radius:4px;letter-spacing:.01em}
+.status .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+h1{font-family:var(--display);font-size:clamp(40px,7.2vw,82px);line-height:.98;letter-spacing:-.035em;
+  margin:20px 0 0;font-weight:700;text-wrap:balance}
+h1 .grad{background:linear-gradient(100deg,var(--chrome),var(--rosegold) 60%,var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:100% 100%}
+.lede{font-size:clamp(16px,2.1vw,19px);color:var(--fg-2);max-width:60ch;margin:22px 0 0;line-height:1.65}
+.byline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--fg-3)}
+.byline a{color:var(--fg-2);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.16);transition:color .2s,border-color .2s}
+.byline a:hover{color:var(--chrome);border-color:var(--chrome)}
+
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:13px;
+  font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,box-shadow .2s}
+
+.btn.primary{background:linear-gradient(100deg,#e8e2da,var(--rosegold));color:#141210;
+  box-shadow:0 8px 24px -12px rgba(201,162,122,.45)}
+.btn.primary:hover{box-shadow:0 12px 30px -10px rgba(201,162,122,.55)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--fg);border:1px solid var(--rim)}
+.btn.ghost:hover{background:rgba(255,255,255,.10)}
+
+/* stat strip inside hero */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.stat{padding:16px 18px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.stat .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--fg-3);text-transform:uppercase}
+.stat .v{font-family:var(--display);font-size:clamp(20px,3vw,28px);font-weight:600;margin-top:6px;letter-spacing:-.02em}
+.stat .n{font-size:12.5px;color:var(--fg-3);margin-top:3px}
+
+/* ---------- sections ---------- */
+section{margin-top:64px;scroll-margin-top:24px}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow .num{font-family:var(--mono);font-size:11.5px;color:var(--chrome);letter-spacing:.1em}
+.eyebrow .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.eyebrow .label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3)}
+h2{font-family:var(--display);font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+.section-lede{color:var(--fg-2);max-width:62ch;margin:0 0 26px;font-size:16.5px}
+
+/* steps */
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:22px 24px;border-radius:18px}
+.step .idx{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:rgba(201,162,122,.10);color:var(--rosegold);font-weight:700;font-family:var(--mono);font-size:14px;
+  border:1px solid rgba(201,162,122,.24)}
+.step h3{margin:2px 0 4px;font-size:16px;font-weight:600;font-family:var(--display);letter-spacing:-.01em}
+.step p{margin:0;color:var(--fg-2);font-size:14.5px}
+.step code{font-family:var(--mono);font-size:12.8px;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:5px;color:var(--chrome);border:1px solid var(--line)}
+
+/* feature grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.feat{padding:24px;border-radius:18px;transition:background .2s}
+.feat:hover{background:rgba(255,255,255,.075)}
+.feat .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.feat .ic svg{width:20px;height:20px;stroke:var(--chrome);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{margin:0 0 6px;font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--fg-2);font-size:14px;line-height:1.6}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--rim);background:rgba(0,0,0,.22)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--fg-3);font-weight:500;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+td{padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--fg-2)}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--fg);font-family:var(--mono);font-size:13px}
+td code{font-family:var(--mono);font-size:12.6px;color:var(--chrome)}
+tr:hover td{background:rgba(255,255,255,.025)}
+
+/* code block */
+.code{position:relative;border-radius:16px;background:rgba(0,0,0,.42);border:1px solid var(--rim);overflow:hidden}
+.code .bar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.code .bar i{width:10px;height:10px;border-radius:50%;display:block}
+.code .bar .t{margin-left:6px;font-family:var(--mono);font-size:11.5px;color:var(--fg-3)}
+pre{margin:0;padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.75;color:#c8d4e4}
+pre .cmd{color:var(--chrome)}
+pre .cmt{color:#5a6478}
+
+/* callout */
+.callout{display:flex;gap:14px;padding:20px 22px;border-radius:16px;margin-top:20px;
+  background:rgba(255,198,92,.07);border:1px solid rgba(255,198,92,.22)}
+.callout .ic{flex:none;color:var(--gold);font-size:18px;line-height:1.4}
+.callout p{margin:0;color:var(--fg-2);font-size:14.5px}
+.callout strong{color:var(--fg);font-weight:600}
+
+/* credits */
+.credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.credits li{padding:14px 16px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13.5px;color:var(--fg-2)}
+.credits li b{display:block;color:var(--fg);font-weight:600;font-size:14px;margin-bottom:2px;font-family:var(--display)}
+
+
+/* screenshot frame */
+.shot{margin:0;padding:8px;border-radius:20px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto;border-radius:13px;border:1px solid var(--line)}
+.shot figcaption{padding:10px 12px 4px;font-size:12.5px;color:var(--fg-3);font-family:var(--mono)}
+
+/* footer */
+footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  gap:18px;flex-wrap:wrap;font-size:13px;color:var(--fg-3)}
+footer .names{color:var(--fg-2)}
+footer a{color:var(--fg-2);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14)}
+footer a:hover{color:var(--chrome)}
+
+
+@media (max-width:760px){
+  .stats{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .top nav{display:none}
+  .hero{padding:26px 22px}
+  .step{padding:18px 18px;grid-template-columns:1fr;gap:10px}
+  .step .idx{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<div class="aurora" aria-hidden="true"></div>
+<div class="orb a" aria-hidden="true"></div>
+<div class="orb b" aria-hidden="true"></div>
+<div class="orb c" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header class="top glass">
+    <div class="mark">Z</div>
+    <div class="brand">Zarp <span>GTA6</span></div>
+    <nav aria-label="Sections">
+      <a href="#start">Start</a>
+      <a href="#launcher">Launcher</a>
+      <a href="#engine">Engine</a>
+      <a href="#source">Source</a>
+      <a href="#credits">Credits</a>
+    </nav>
+  </header>
+
+  <section class="hero glass" id="start" style="margin-top:0">
+    <span class="status"><span class="dot"></span> Xbox Series build 1.0.2.1 · Windows 10 / 11 x64</span>
+    <h1>Your own GTA VI,<br><span class="grad">on your own PC.</span></h1>
+    <p class="lede">Zarp GTA6 is a desktop launcher and tuned compatibility layer that runs your legally-owned Xbox Series copy of the game natively on Windows, with presets tuned for real hardware.</p>
+
+    <div class="byline">
+      Created by <a href="https://github.com/izynu" target="_blank" rel="noopener">Zynu</a> and
+      <a href="https://github.com/xhraddha" target="_blank" rel="noopener">Shraddha</a>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/izynu/Zarp-GTA6" target="_blank" rel="noopener">View the repository →</a>
+      <a class="btn ghost" href="#start">How to start</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Frame cap</div><div class="v">60 fps</div><div class="n">Seeded for F10 in-game</div></div>
+      <div class="stat"><div class="k">Preset</div><div class="v">Smooth</div><div class="n">Tuned for 12 GB · 6 cores</div></div>
+      <div class="stat"><div class="k">Cache</div><div class="v">Compiles once</div><div class="n">Instant launches after</div></div>
+    </div>
+  </section>
+
+  <!-- START -->
+  <section id="start">
+    <div class="eyebrow"><span class="num">01</span><span class="label">Getting started</span><span class="rule"></span></div>
+    <h2>Two folders, then Play.</h2>
+    <p class="section-lede">The launcher validates both folders before it lets you start, so a wrong path is caught at setup instead of mid-launch.</p>
+
+    <div class="steps">
+      <div class="step glass">
+        <div class="idx">1</div>
+        <div>
+          <h3>Extract the package</h3>
+          <p>Unzip Zarp GTA6 somewhere you own, say <code>D:\Zarp</code>. Nothing is tied to a fixed path.</p>
+        </div>
+      </div>
+      <div class="step glass">
+        <div class="idx">2</div>
+        <div>
+          <h3>Run the launcher</h3>
+          <p>Open <code>Launcher\ZarpLauncher.exe</code>. It is self-contained: no .NET install needed.</p>
+        </div>
+      </div>
+      <div class="step glass">
+        <div class="idx">3</div>
+        <div>
+          <h3>Point it at your files</h3>
+          <p>The setup dialog asks for the <strong>engine folder</strong> (the one holding <code>bin\larp.exe</code>) and your <strong>game folder</strong> (holding <code>game_scarlett_master.exe</code>).</p>
+        </div>
+      </div>
+      <div class="step glass">
+        <div class="idx">4</div>
+        <div>
+          <h3>Pick a console and play</h3>
+          <p>Series X is the full experience; Series S targets a lower power envelope. Press <strong>Play</strong>, the first launch compiles shaders, then later launches are instant.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="ic">◈</div>
+      <p><strong>No game files are included.</strong> You need your own copy of the game's Xbox Series files, build 1.0.2.1. Zarp GTA6 does not download, distribute or include the game, keys or console SDK files.</p>
+    </div>
+  </section>
+
+  <!-- LAUNCHER -->
+  <section id="launcher">
+    <div class="eyebrow"><span class="num">02</span><span class="label">The launcher</span><span class="rule"></span></div>
+    <h2>A shell built for this engine.</h2>
+    <p class="section-lede">Not a downloader for other people's forks. It starts <code>bin\larp.exe</code> directly with the same arguments and environment the script assembles, and streams the output live.</p>
+
+    <figure class="shot glass" style="margin:0 0 18px">
+      <img src="media/dashboard.jpg" alt="The Zarp GTA6 dashboard: sidebar navigation, a hero with Series X/S switch and Play button, and three cards for frame cap, graphics preset and shader cache." width="1480" height="920" loading="lazy">
+    </figure>
+
+    <div class="grid">
+      <div class="feat glass">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg></div>
+        <h3>Dashboard</h3>
+        <p>Console switch, Play / Stop, and live frame-cap, graphics and cache readouts at a glance.</p>
+      </div>
+      <div class="feat glass">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="3"/></svg></div>
+        <h3>Tuning</h3>
+        <p>Graphics preset, recording threads, stream budget, keyboard bindings and shader-compile wait, one page.</p>
+      </div>
+      <div class="feat glass">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        <h3>Saves &amp; cache</h3>
+        <p>Automatic save backups before every launch, last five kept. Nothing is overwritten behind your back.</p>
+      </div>
+      <div class="feat glass">
+        <div class="ic"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></div>
+        <h3>Live log</h3>
+        <p>The engine's output as it happens, with plain-language explanations for every exit code.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINE -->
+  <section id="engine">
+    <div class="eyebrow"><span class="num">03</span><span class="label">The engine</span><span class="rule"></span></div>
+    <h2>Tuned for stutter, pop-in and black shadows.</h2>
+    <p class="section-lede">A fork of larp V4.0.4. These defaults ship in <code>options.ini</code> and can be changed from the launcher or in-game.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>graphics</td><td><code>smooth</code></td><td>Tuned for a 12 GB card on six cores</td></tr>
+          <tr><td>ray_tracing</td><td><code>reduced</code></td><td>Four ray-traced shadow paths at their lowest</td></tr>
+          <tr><td>stream_budget</td><td><code>5120</code></td><td>Series X budget less a slot of headroom</td></tr>
+          <tr><td>recording_threads</td><td><code>6</code></td><td>Matches a 6-core CPU</td></tr>
+          <tr><td>frame_rate</td><td><code>60</code></td><td>Seed for the in-game F10 cap</td></tr>
+          <tr><td>shader_wait</td><td><code>full</code></td><td>Compile every pipeline at start, once</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SOURCE -->
+  <section id="source">
+    <div class="eyebrow"><span class="num">04</span><span class="label">From source</span><span class="rule"></span></div>
+    <h2>Build it yourself.</h2>
+    <p class="section-lede">The launcher needs the .NET 8 SDK; the engine needs Rust 1.88+ with the MSVC toolchain.</p>
+
+    <div class="code">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">powershell</span></div>
+<pre><span class="cmt"># launcher</span>
+<span class="cmd">cd</span> launcher\app
+<span class="cmd">dotnet</span> publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
+
+<span class="cmt"># engine (optional, a prebuilt bin\larp.exe ships in engine\bin)</span>
+<span class="cmd">cd</span> engine\src
+<span class="cmd">cargo</span> build --release --workspace</pre>
+    </div>
+  </section>
+
+  <!-- CREDITS -->
+  <section id="credits">
+    <div class="eyebrow"><span class="num">05</span><span class="label">Credits</span><span class="rule"></span></div>
+    <h2>Standing on a lot of good work.</h2>
+    <p class="section-lede">The engine builds on prior GPL-3.0 work. The full list is in <code>engine\CREDITS.txt</code>.</p>
+    <ul class="credits">
+      <li><b>larp</b>Compatibility layer base</li>
+      <li><b>VIctory</b>by Marvisak, the layer itself</li>
+      <li><b>Darner</b>Mouse and keyboard support</li>
+      <li><b>CNF</b>Community fork and fixes</li>
+      <li><b>DelusionFix</b>Shadow and TAA switches</li>
+      <li><b>larp-amd</b>AMD compatibility</li>
+      <li><b>larp-weather-fix</b>Weather and season fixes</li>
+      <li><b>larpcity contributors</b>Hundreds of pull requests</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>Zarp GTA6, GPL-3.0-or-later, an independent non-commercial project</div>
+    <div class="names">
+      Zynu &amp; Shraddha,
+      <a href="https://github.com/izynu" target="_blank" rel="noopener">@izynu</a>,
+      <a href="https://github.com/xhraddha" target="_blank" rel="noopener">@xhraddha</a>
+    </div>
+    <div class="legal">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms and conditions</a>
+      <a href="https://github.com/izynu/Zarp-GTA6" target="_blank" rel="noopener">Source</a>
+    </div>
+  </footer>
+</div>
+
+

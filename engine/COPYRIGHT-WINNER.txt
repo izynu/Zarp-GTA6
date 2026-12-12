@@ -1,0 +1,18 @@
+Zarp-GTA6
+
+Zarp-GTA6 is a modified version of larp (larp V4.0.4). It says so in its
+log ("Zarp-GTA6 <version> ... a modified version of larp"), in README.md and here. The upstream authors' attribution (larp and its contributors) stays in LICENSE.txt and CREDITS.txt, as the GPL asks.
+
+Modifications of 7-8 December 2026 (listed in CHANGES-WINNER.md) are licensed under the GNU General
+Public License, version 3 or (at your option) any later version: the same licence as larp itself (LICENSE.txt). Copyright in larp stays with its authors and contributors (CREDITS.txt).
+
+The source this binary was built from is in src\ of this package (the whole workspace; build with
+"cargo build --release -p larp", toolchain in src\rust-toolchain.toml).
+
+Third-party files in bin\ (NVIDIA DLSS and Streamline, AMD FidelityFX, Microsoft's D3D12 Agility
+SDK and Visual C++ runtime, SDL) are their owners', unchanged from the base package, under the
+terms in THIRD-PARTY-NOTICES.txt and the licence files next to them.
+
+This package holds no game files. This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.

@@ -1,0 +1,18 @@
+# launcher build output
+launcher/app/bin/
+launcher/app/obj/
+launcher/**/bin/
+launcher/**/obj/
+
+# engine build output and per-PC state
+engine/src/target/
+engine/src/target-*/
+engine/game-dir.txt
+engine/cache/
+engine/nvidia-profile-backup.txt
+engine/*.log
+
+# os / editor noise
+.DS_Store
+Thumbs.db
+.vs/
